@@ -6,18 +6,14 @@ const os = require('os');
 
 // Connect to the separate test database
 beforeAll(async () => {
-  console.log('1. Starting MongoDB connection...');
 
   await mongoose.connect(process.env.MONGO_URI, {
     serverSelectionTimeoutMS: 5000,
     runtimeAdapters: { os },
   });
   
-  console.log('2. MongoDB connected. Initializing User model...');
-
   await User.init();
 
-  console.log('3. User model initialized.');
 }, 15000);
 
 // Remove test users after every test
