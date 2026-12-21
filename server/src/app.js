@@ -9,6 +9,7 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', require('./routes/auth.routes'));
+app.use('/api/services', require('./routes/service.routes'));
 
 app.use(notFound);
 app.use(errorHandler);
