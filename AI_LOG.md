@@ -44,3 +44,10 @@ Besides Code0, I used general-purpose AI assistants (Claude and ChatGPT) for pro
 - **What I verified myself:** I ran `npm test` before and after additions. The additional tests (including `checker.test.js`) were written with help from ChatGPT, and I ran and read them. All 4 suites and 21 tests pass.
 - **What it missed or got wrong:** Code0 reported that SSRF protection was absent from the checker. That was wrong: I checked the current `checker.js` and the passing checker tests, and the protection exists. I also did not adopt its redirect-following suggestions, because redirects are intentionally disabled.
 - **Final outcome:** No files were changed by the review itself. The result was 4 suites and 21 passing tests.
+
+### Task 5: Final project review
+- **What I asked Code0:** Review the project structure, backend, frontend, README and AI_LOG for important bugs, security concerns and documentation mismatches without modifying any files.
+- **How it helped:** Identified possible improvements, including graceful server shutdown, authentication rate limiting and better frontend network error messages.
+- **What I verified myself:** Checked its findings against the source code, particularly the SSRF protection, redirect configuration, dashboard loading guards and MongoDB TTL index. I also compared the findings with the README and existing test results.
+- **What it missed or got wrong:** It incorrectly flagged a redirect-based SSRF bypass despite maxRedirects: 0, overlooked the existing dashboard loading guards and misunderstood how MongoDB TTL expiration works. Its suggested PID-file locking approach was also unsuitable for this Windows-based project.
+- **Final outcome:** No files were changed during the review. I rejected the incorrect findings and kept the remaining suggestions as possible future improvements.
